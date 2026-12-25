@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "parts.html" import paper_rows, check_form %}
+{% block title %}Reports{% if p > 1 %}, page {{ p }}{% endif %} | Credibility Checker{% endblock %}
+{% block main %}
+<section class="wide">
+  <h1>Reports</h1>
+  {% if rows %}<p>{{ total }} paper{{ "s" if total != 1 }} checked, newest first.</p>{{ paper_rows(rows) }}
+  <p class="pages">{% if p > 1 %}<a href="/reports?p={{ p - 1 }}">Newer</a>{% endif %} {% if more %}<a href="/reports?p={{ p + 1 }}">Older</a>{% endif %}</p>
+  {% else %}<p>No paper has been checked yet. Be the first:</p>{{ check_form() }}{% endif %}
+</section>
+{% endblock %}

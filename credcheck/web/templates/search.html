@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "parts.html" import check_form %}
+{% block title %}Search: {{ q }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="narrow">
+  <h1>Which paper do you mean?</h1>
+  {% if failed %}<p>arXiv isn't answering right now. Paste the paper's arXiv link instead, or try again in a minute.</p>
+  {% elif not papers %}<p>arXiv has no paper with all of these words in its title. Try fewer words, paste a link, or <a href="/">upload the PDF</a>.</p>{% endif %}
+  <ul class="choices">{% for paper in papers %}
+    <li><form action="/check" method="post"><input type="hidden" name="paper" value="{{ paper.arxiv_id }}">
+      <div><b>{{ paper.title }}</b><small>{{ paper.authors[:4] | join(", ") }}{% if paper.authors | length > 4 %} and others{% endif %}, {{ paper.year }}</small></div>
+      <button>Check</button></form></li>
+  {% endfor %}</ul>
+  {{ check_form(q) }}
+</section>
+{% endblock %}

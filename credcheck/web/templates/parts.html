@@ -1,0 +1,30 @@
+{% macro check_form(value="") %}
+<form class="check" action="/check" method="post">
+  <label for="paper">arXiv link, id or title</label>
+  <div class="field">
+    <input id="paper" name="paper" value="{{ value }}" required maxlength="500" autocomplete="off" spellcheck="false" placeholder="arxiv.org/abs/1512.03385">
+    <button>Check this paper</button>
+  </div>
+</form>
+{% endmacro %}
+
+{% macro paper_rows(rows) %}
+<ul class="papers">
+{% for row in rows %}
+  <li><a href="/r/{{ row.id }}">
+    <span class="paper-title">{{ row.title }}</span>
+    <span class="paper-by">{{ row.authors | byline(3) }}</span>
+    <span class="paper-result"><span class="chip {{ row.verdict | lower }}">{{ labels[row.verdict] }}</span>{% if row.score is not none %}<b>{{ row.score }}<small>/100</small></b>{% endif %}</span>
+  </a></li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro quotes(items, marked=False) %}
+{% for item in items %}
+<figure class="{{ 'from-paper' if item.ref.startswith('s') and item.ref != 'scan' else 'from-check' }}">
+  <blockquote>{% if marked %}<mark>{{ item.text }}</mark>{% else %}{{ item.text }}{% endif %}</blockquote>
+  <figcaption>{{ {'inspect_repo': 'Repository check', 'check_link': 'Link check', 'read_repo_file': 'Released config', 'lookup_paper': 'Publication record (OpenAlex)'}.get(item.where, item.where) }}</figcaption>
+</figure>
+{% endfor %}
+{% endmacro %}

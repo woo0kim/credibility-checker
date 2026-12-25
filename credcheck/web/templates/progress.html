@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ "Check failed" if row.status == "failed" else "Checking" }}{% if row.title %}: {{ row.title }}{% endif %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% if row.status != "failed" %}<noscript><meta http-equiv="refresh" content="8"></noscript>{% endif %}{% endblock %}
+{% block main %}
+<section class="narrow">
+{% if row.status == "failed" %}
+  <h1>This paper couldn't be checked</h1>
+  <p>{{ row.error }}</p>
+  {% if row.arxiv_id %}<form action="/check" method="post"><input type="hidden" name="paper" value="{{ row.arxiv_id }}"><button>Try again</button></form>
+  {% else %}<p><a href="/">Upload it again</a></p>{% endif %}
+{% else %}
+  <h1>{{ row.title or "Checking the paper" }}</h1>
+  <div id="progress" data-id="{{ row.id }}">
+    <p class="stage" role="status" id="stage">{{ stages.get(row.stage, "Working") }}</p>
+    <div class="working" aria-hidden="true"></div>
+  </div>
+  {% if waiting_for_budget %}<p>Today's checks are used up, so this one starts after midnight UTC. You can come back to this page later.</p>
+  {% elif ahead %}<p>{{ ahead }} paper{{ "s are" if ahead != 1 else " is" }} ahead of this one.</p>{% endif %}
+  <p>The report appears here when it's ready. You can close this page and come back to the same address.</p>
+{% endif %}
+</section>
+{% endblock %}

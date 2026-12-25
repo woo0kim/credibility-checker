@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}<section class="narrow"><h1>{{ title }}</h1><p>{{ text }}</p><p><a href="/">Check a paper</a> or <a href="/reports">browse reports</a>.</p></section>{% endblock %}

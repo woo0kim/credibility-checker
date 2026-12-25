@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Privacy | Credibility Checker{% endblock %}
+{% block main %}
+<section class="narrow prose">
+  <h1>Privacy</h1>
+  <p>There are no accounts, ads or tracking on this site.</p>
+  <h2>arXiv papers</h2>
+  <p>Reports on arXiv papers are public. They show the title, the authors' names and short quotes, with a link to the paper.</p>
+  <h2>Uploaded papers</h2>
+  <ul>
+    <li>The report is only reachable by its link, which can't be guessed. Anyone you give the link to can read it.</li>
+    <li>We delete the PDF as soon as its text has been read. The report, which has quotes from the paper, is deleted {{ config.upload_days }} days after the upload, or when you press delete.</li>
+    <li>The paper's text is sent to Anthropic, whose models do the reading, and its title is looked up in OpenAlex. Links printed in the paper are opened by our server. Don't upload anything confidential or anything you aren't allowed to share.</li>
+  </ul>
+  <h2>What we keep about visitors</h2>
+  <p>To limit how many checks one visitor can start, we store a scrambled form of your IP address with a count for up to two days. If you upload a paper, a cookie lets this browser delete the report. If you send a correction, we keep the message and the email address if you give one.</p>
+  {% if config.contact_email %}<p>Questions: <a href="mailto:{{ config.contact_email }}">{{ config.contact_email }}</a></p>{% endif %}
+</section>
+{% endblock %}

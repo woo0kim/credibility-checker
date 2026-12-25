@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}How it works | Credibility Checker{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}/method">{% endblock %}
+{% block main %}
+<section class="narrow prose">
+  <h1>How it works</h1>
+  <p>A language model reads the paper, but it doesn't get to decide what counts. Every finding has to point to a sentence in the paper or to a check we ran. Code compares the finding with that source and throws it out if they don't fit. Code also works out the result and the score.</p>
+  <ol>
+    <li>We search the text for settings, headline numbers and statements about code and data.</li>
+    <li>We open the links the paper gives for its code, compare released config files with the paper, and look up its publication record for a retraction.</li>
+    <li>A language model reads the paper together with those results.</li>
+    <li>If a claim seems to fail, a second, stronger model looks at the passages again. The finding is dropped unless it agrees. The one exception is a retraction on the paper's own record.</li>
+  </ol>
+  <h2>What the results mean</h2>
+  <dl>
+    <dt>A claim doesn't check out</dt><dd>At least one of the problems below was confirmed. It doesn't say why. An honest mistake, an old link and a false claim look the same from here.</dd>
+    <dt>Important details are missing</dt><dd>No claim failed, but you'd have to guess at core settings, or something makes the results less reliable.</dd>
+    <dt>No problems found</dt><dd>These checks found nothing. It doesn't mean the paper is right.</dd>
+    <dt>Not enough to judge</dt><dd>The text was too short, a check failed, or the paper isn't about machine learning experiments.</dd>
+  </dl>
+  <h2>When a claim counts as failed</h2>
+  <ul>{% for text in hard.values() %}<li>{{ text }}</li>{% endfor %}</ul>
+  <h2>Concerns that don't count as a failed claim</h2>
+  <ul>{% for text in soft.values() %}<li>{{ text }}</li>{% endfor %}</ul>
+  <h2 id="score">The score</h2>
+  <p>The score adds up four parts:</p>
+  <ul>
+    <li><b>Claims hold up, 40 points.</b> Each kind of failed claim costs half. With any failed claim, the whole score is 40 at most.</li>
+    <li><b>Can be reproduced, 30 points.</b> How many of these can be found: {% for s in settings %}{{ s.label | lower }}{{ ", " if not loop.last }}{% endfor %}. Core settings count double.</li>
+    <li><b>Code and data, 15 points.</b> Whether they can be downloaded.</li>
+    <li><b>Careful reporting, 15 points.</b> Each concern costs some, more if it's serious.</li>
+  </ul>
+  <p>A paper gets no score if there isn't enough to judge or if it was retracted. The weights are our choice, so use the score to compare reports at a glance and read the findings before you conclude anything.</p>
+  <h2>Limits</h2>
+  <ul>
+    <li>It reads text. Numbers inside figures are invisible to it.</li>
+    <li>It works for English papers that report machine learning experiments.</li>
+    <li>It can look inside GitHub repositories. For other sites it only checks that the link opens.</li>
+    <li>The model can misread a sentence that really is there. That's why every finding shows its source.</li>
+  </ul>
+  <p>If a report about your paper is wrong, use "Report a mistake" at the bottom of it.</p>
+</section>
+{% endblock %}

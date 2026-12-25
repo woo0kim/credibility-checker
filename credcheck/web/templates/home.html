@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "parts.html" import check_form, paper_rows %}
+{% block title %}Credibility Checker: does the paper back up its claims?{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}/">{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Does the paper back up its own claims?</h1>
+    <p>Paste a machine learning paper. You get a report on which claims hold up, which details are missing, and what code and data you can really download.</p>
+    {{ check_form() }}
+    <details class="upload">
+      <summary>Upload a PDF instead</summary>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="file">PDF, up to {{ config.max_upload_mb }} MB</label>
+        <input id="file" name="file" type="file" accept="application/pdf,.pdf" required>
+        <label for="title">Title of the paper (optional, helps find its record)</label>
+        <input id="title" name="title" maxlength="300">
+        <button>Upload and check</button>
+        <p class="hint">Only people with the link can see the report. The file is deleted once it's read, and the report after {{ config.upload_days }} days. Its text is sent to our AI provider to be checked, so don't upload anything confidential.</p>
+      </form>
+    </details>
+  </div>
+  <div class="sample" aria-label="Example of a finding, from an invented paper">
+    <p class="sample-page">We map ice margins from satellite images with a small network. <mark>It reaches a mean IoU of 0.913 on the IceEdge dataset.</mark> We train for 100 epochs on one GPU.</p>
+    <dl>
+      <dt>Claim</dt><dd>Mean IoU of 0.913</dd>
+      <dt>Evidence</dt><dd>The results table says 0.862 on the test split</dd>
+      <dt>Open question</dt><dd>Which experiment does 0.913 come from?</dd>
+    </dl>
+    <p class="hint">Example from an invented paper</p>
+  </div>
+</section>
+{% if recent %}
+<section class="wide">
+  <h2>Recently checked</h2>
+  {{ paper_rows(recent) }}
+  <p><a href="/reports">All reports</a></p>
+</section>
+{% endif %}
+{% endblock %}

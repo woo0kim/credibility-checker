@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Credibility Checker{% endblock %}</title>
+<meta name="description" content="{% block description %}Check a machine learning paper's claims against its own results, code and publication record.{% endblock %}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Credibility Checker">
+{% block head %}{% endblock %}
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css?v={{ assets }}">
+<script src="/static/site.js?v={{ assets }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if offline %}<p class="demo">Demo mode: no language model is connected, so these reports follow simple rules and aren't reliable.</p>{% endif %}
+<header class="top">
+  <a class="brand" href="/"><mark>Credibility</mark> Checker</a>
+  <nav aria-label="Main"><a href="/reports">Reports</a><a href="/method">How it works</a></nav>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer>
+  <p>Checks are automatic and can be wrong. A finding is a reason to look, not a judgment of the authors.</p>
+  <p><a href="/method">How it works</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a>{% if contact_email %} <a href="mailto:{{ contact_email }}">Contact</a>{% endif %}</p>
+  <p>Thank you to arXiv for use of its open access interoperability.</p>
+</footer>
+</body>
+</html>

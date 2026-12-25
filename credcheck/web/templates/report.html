@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "parts.html" import quotes %}
+{% block title %}Credibility report: {{ report.title }}{% endblock %}
+{% block description %}{{ report.label }}. {{ report.reason | truncate(180) }}{% endblock %}
+{% block head %}{% if public %}<link rel="canonical" href="{{ site_url }}/r/{{ row.id }}">{% else %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block main %}
+<section class="report-head">
+  <div>
+    <h1>{{ report.title }}</h1>
+    <p class="by">{% if people %}{% for a in people[:8] %}<a href="/author/{{ a.author_id }}">{{ a.name }}</a>{{ ", " if not loop.last }}{% endfor %}{% if people | length > 8 %} and {{ people | length - 8 }} more{% endif %}{% else %}{{ row.authors | byline }}{% endif %}</p>
+    <p class="by">{% if row.arxiv_id %}<a href="https://arxiv.org/abs/{{ row.arxiv_id }}{% if row.version %}v{{ row.version }}{% endif %}">arXiv {{ row.arxiv_id }}{% if row.version %}, version {{ row.version }}{% endif %}</a>{% else %}Uploaded paper, private link{% endif %}{% if report.venue %} · {{ report.venue }}{% endif %} · checked {{ row.finished_at | date }}</p>
+    <p class="verdict"><span class="chip {{ row.verdict | lower }}">{{ report.label }}</span> {{ report.reason }}</p>
+    {% if report.summary %}<p>{{ report.summary }}</p>{% endif %}
+    {% if running %}<p class="note">A new check of this paper is running. This is the report from {{ row.finished_at | date }}.</p>{% endif %}
+  </div>
+  <div class="score">
+  {% if report.score %}
+    <p class="total"><b>{{ report.score.total }}</b> out of 100</p>
+    <ul>{% for part in report.score.parts %}
+      <li><span>{{ part.label }}</span><span class="points">{{ part.points }}/{{ part.out_of }}</span>
+        <meter min="0" max="{{ part.out_of }}" value="{{ part.points }}">{{ part.points }} of {{ part.out_of }}</meter><small>{{ part.why }}</small></li>
+    {% endfor %}</ul>
+    {% if report.score.capped %}<p class="hint">A paper with a claim that doesn't check out scores 40 at most.</p>{% endif %}
+    <p class="hint"><a href="/method#score">How the score works</a></p>
+  {% else %}
+    <p class="total none">No score</p>
+    <p class="hint">{{ "A retracted paper doesn't get one." if report.retracted else "There isn't enough to go on for a fair number." }}</p>
+  {% endif %}
+  </div>
+</section>
+
+{% if groups %}
+<section class="inspector" id="inspector">
+  <nav class="findings" aria-label="Findings">
+  {% for name, label, cards in groups %}
+    {% if name == "confirmed" %}<details><summary>{{ label }} ({{ cards | length }})</summary>{% else %}<h2>{{ label }} ({{ cards | length }})</h2>{% endif %}
+    <ul>{% for card in cards %}
+      <li><a href="#{{ card.id }}" class="{{ card.tone }}"><span>{{ card.title }}</span><small>{{ card.status }}</small></a></li>
+    {% endfor %}</ul>
+    {% if name == "confirmed" %}</details>{% endif %}
+  {% endfor %}
+  </nav>
+  <div class="details">
+  {% for name, label, cards in groups %}{% for card in cards %}
+    <article id="{{ card.id }}" class="{{ card.tone }}" tabindex="-1">
+      <a class="back" href="#inspector">Back to all findings</a>
+      <p class="status {{ card.tone }}">{{ card.status }}</p>
+      <h3>{{ card.title }}</h3>
+      {% if card.what %}<p>{{ card.what }}</p>{% endif %}
+      <h4>Claim</h4>
+      {% if card.claim %}{{ quotes(card.claim, True) }}{% else %}<p class="empty">{{ card.claim_note }}</p>{% endif %}
+      {% if card.evidence %}<h4>Evidence</h4>{{ quotes(card.evidence) }}{% endif %}
+      {% if card.question %}<h4>Open question</h4><p class="question">{{ card.question }}</p>{% endif %}
+      {% if card.advice %}<h4>If you're reproducing it</h4><p>{{ card.advice }} <small>This is our suggestion, not the paper's.</small></p>{% endif %}
+    </article>
+  {% endfor %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wide after">
+  <div>
+    <h2>What wasn't checked</h2>
+    <ul>
+      {% for item in report.unchecked %}<li>{{ item }}</li>{% endfor %}
+      <li>Numbers and text inside figures.</li>
+      <li>Whether the results are true. Nobody reran the experiments.</li>
+    </ul>
+    {% if report.dismissed %}<p class="hint">{{ report.dismissed }} possible problem{{ "s were" if report.dismissed != 1 else " was" }} looked at a second time and dropped.</p>{% endif %}
+  </div>
+  <details id="correction">
+    <summary>Report a mistake</summary>
+    <form action="/r/{{ row.id }}/correction" method="post">
+      <label for="text">Which finding is wrong, and why?</label>
+      <textarea id="text" name="text" rows="5" required minlength="10" maxlength="4000"></textarea>
+      <label for="contact">Email, if you'd like an answer (optional)</label>
+      <input id="contact" name="contact" type="email" maxlength="200">
+      <button>Send</button>
+    </form>
+  </details>
+  {% if can_delete %}<form action="/r/{{ row.id }}/delete" method="post"><button class="plain">Delete this report now</button> <span class="hint">It's deleted automatically {{ upload_days }} days after the upload.</span></form>{% endif %}
+</section>
+{% endblock %}

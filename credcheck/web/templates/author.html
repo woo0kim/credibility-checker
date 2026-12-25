@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "parts.html" import paper_rows %}
+{% block title %}{{ name }}: papers checked here{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="wide">
+  <h1>{{ name }}</h1>
+  <p><b>{{ papers | length }}</b> paper{{ "s" if papers | length != 1 }} with this author {{ "have" if papers | length != 1 else "has" }} been checked here.
+  {% if typical is not none %}The middle score of the {{ scored }} with a score is <b>{{ typical }}</b> out of 100.{% else %}A typical score is shown once at least {{ least }} papers have one.{% endif %}</p>
+  <p class="note">This describes papers and not a person. Visitors picked which papers to check, so they may not be typical. Most papers have several authors, and a score says nothing about who did what. Papers are matched by <a href="https://openalex.org/{{ author_id }}">OpenAlex author record</a>, which can mix up people with the same name.</p>
+  {{ paper_rows(papers) }}
+</section>
+{% endblock %}
