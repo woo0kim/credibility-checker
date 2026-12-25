@@ -18,7 +18,7 @@
     <p class="total"><b>{{ report.score.total }}</b> out of 100</p>
     <ul>{% for part in report.score.parts %}
       <li><span>{{ part.label }}</span><span class="points">{{ part.points }}/{{ part.out_of }}</span>
-        <meter min="0" max="{{ part.out_of }}" value="{{ part.points }}">{{ part.points }} of {{ part.out_of }}</meter><small>{{ part.why }}</small></li>
+        <svg class="bar" aria-hidden="true"><rect width="{{ (100 * part.points / part.out_of) | round }}%" height="100%"/></svg><small>{{ part.why }}</small></li>
     {% endfor %}</ul>
     {% if report.score.capped %}<p class="hint">A paper with a claim that doesn't check out scores 40 at most.</p>{% endif %}
     <p class="hint"><a href="/method#score">How the score works</a></p>

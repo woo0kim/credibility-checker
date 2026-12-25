@@ -64,11 +64,8 @@ padding:clamp(32px,6vw,80px) max(16px,3vw,calc((100vw - 1200px)/2 + 3vw))}
 .by{color:var(--soft);margin:0 0 6px}.verdict{font-size:18px;margin-top:18px}.verdict .chip{font-size:16px;margin-right:4px}
 p.note{background:var(--panel);padding:10px 14px;border-radius:6px}
 .score .total{margin:0 0 8px;color:var(--soft)}.score .total b{font-size:64px;line-height:1;letter-spacing:-.04em;color:var(--ink)}.score .none{font-size:26px;color:var(--ink);font-weight:700}
-.score li{display:grid;grid-template-columns:1fr auto;padding-block:5px}.score .points{font-variant-numeric:tabular-nums}.score li>meter,.score li>small{grid-column:1/-1}
-meter{display:block;width:100%;height:8px;margin:4px 0;appearance:none;border:0;background:var(--line);border-radius:0}
-meter::-webkit-meter-inner-element{display:block;height:8px}
-meter::-webkit-meter-bar{background:var(--line);border:0;border-radius:0;height:8px}
-meter::-webkit-meter-optimum-value{background:var(--ink)}meter::-moz-meter-bar{background:var(--ink)}
+.score li{display:grid;grid-template-columns:1fr auto;padding-block:5px}.score .points{font-variant-numeric:tabular-nums}.score .bar,.score li>small{grid-column:1/-1}
+.bar{display:block;width:100%;height:8px;margin:4px 0;background:var(--line)}.bar rect{fill:var(--ink)}
 
 .inspector{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);border-top:1px solid var(--line);padding-top:0}
 .findings{border-right:1px solid var(--line);padding:8px 0 24px}
