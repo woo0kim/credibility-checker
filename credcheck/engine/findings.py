@@ -105,7 +105,11 @@ def describe_tool_result(record: ToolRecord) -> str:
     if record.tool == "check_link":
         return f"{result.get('url')} returned HTTP {result.get('status')}"
     if record.tool == "read_repo_file":
-        return f"{result.get('path')} in {result.get('url')}:\n{result.get('text', '')[:400]}"
+        differs = result.get("differs_from_paper") or []
+        fills = result.get("fills_missing") or []
+        lines = [f"{d['setting'].replace('_', ' ')} is {d['in_repo']}" for d in differs]
+        lines += [str(f["line"]) for f in fills]
+        return f"{result.get('path')} in {result.get('url')}: " + ("; ".join(lines) or "no training values found")
     if record.tool == "lookup_paper":
         matches = result.get("matches", [])
         if not matches:
@@ -474,6 +478,17 @@ def _same_title(a: str | None, b: str | None) -> bool:
     return bool(words_a) and len(words_a & words_b) / len(words_a | words_b) >= 0.8
 
 
+def arxiv_id_of(paper: Paper) -> str | None:
+    return paper.paper_id.removeprefix("arxiv-") if paper.paper_id.startswith("arxiv-") else None
+
+
+def _same_paper(record: ToolRecord, match: dict, paper: Paper) -> bool:
+    """A record found by the paper's own arXiv id is about this paper even when the journal
+    version has another title. That is how h02's retraction went unseen in the class project."""
+    by_id = arxiv_id_of(paper)
+    return bool(by_id and record.args.get("query") == by_id) or _same_title(match.get("title"), paper.title)
+
+
 def _sides(evidence: list[Evidence]) -> dict[str, list[Evidence]]:
     return {"claim": [e for e in evidence if e.ref.startswith("s")],
             "evidence": [e for e in evidence if not e.ref.startswith("s")]}
@@ -486,8 +501,9 @@ def settle_facts(state: AuditState, paper: Paper | None) -> None:
     """
     if paper is None or paper.coverage != "full":
         return
+    settled_release = any(p.category == "release_claim_false" for p in state.dismissed)
     for kind, finding in state.artifacts.items():
-        if finding.status == "claimed_broken" and not any(
+        if finding.status == "claimed_broken" and not settled_release and not any(
                 p.category == "release_claim_false" for p in state.problems):
             state.problems.append(Problem(
                 category="release_claim_false", severity="high",
@@ -498,7 +514,7 @@ def settle_facts(state: AuditState, paper: Paper | None) -> None:
                 any(p.category == "retracted" for p in state.problems):
             continue
         for match in record.result.get("matches", []):
-            if match.get("is_retracted") and _same_title(match.get("title"), paper.title):
+            if match.get("is_retracted") and _same_paper(record, match, paper):
                 state.problems.append(Problem(
                     category="retracted", severity="high",
                     what=f"The paper record for \"{match.get('title')}\" is marked as retracted.",
@@ -519,7 +535,7 @@ def settle_facts(state: AuditState, paper: Paper | None) -> None:
     links = links_to_check(paper)
     dead = [record for record in state.tools if record.ref and _repo_check_failed_for_real(record, paper)
             and _promised_at(record, paper)]
-    if dead:
+    if dead and not settled_release:
         # A working check showed the paper's own link is dead or a placeholder. Everything
         # the paper says is behind that link is missing too, not only the code.
         statements = scans.availability_sentences(paper)
@@ -627,7 +643,7 @@ def hard_flags(state: AuditState, paper: Paper) -> dict[str, str]:
         if record.tool == "read_repo_file" and record.result.get("differs_from_paper"):
             flags["repo_disagrees"] = f"the released config differs from the paper ({record.ref})"
         if record.tool == "lookup_paper" and record.ok and any(
-                match.get("is_retracted") and _same_title(match.get("title"), paper.title)
+                match.get("is_retracted") and _same_paper(record, match, paper)
                 for match in record.result.get("matches", [])):
             flags["retracted"] = f"the paper record says retracted ({record.ref})"
     return flags

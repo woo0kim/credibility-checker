@@ -21,6 +21,7 @@ _NAMED_HEADINGS = (
     r"references|bibliography|appendix(?: [a-z0-9]+)?|supplementary( material)?"
 )
 _NAMED_RE = re.compile(rf"^(?:{_NAMED_HEADINGS})[.:]?$", re.I)
+_INLINE_ABSTRACT_RE = re.compile(r"^abstract\s*[—–:-]+\s*(\S.*)$", re.I)
 _WRAPPED_LINE_END = re.compile(r"\b(and|or|of|the|a|an|in|on|to|with|for|by|from|that|which)$", re.I)
 _NUMBERED_RE = re.compile(r"^(?:\d{1,2}(?:\.\d{1,2}){0,2}\.?|[A-H]\.\d{0,2}|[IVX]{1,4}\.)\s+[A-Z][^\n]{2,70}$")
 _MARKDOWN_RE = re.compile(r"^#{1,4}\s+(.+)$")
@@ -171,6 +172,12 @@ def parse_lines(lines: list[tuple[str, int | None]], source: str, title: str | N
         if found_title is None and section == "Front matter":
             found_title = _MARKDOWN_RE.sub(r"\1", line).strip() if markdown else line
             continue
+        if inline := _INLINE_ABSTRACT_RE.match(line):  # IEEE style: "Abstract—We propose ..."
+            flush()
+            section = "Abstract"
+            if section not in order:
+                order.append(section)
+            line = inline.group(1)
         heading = _heading_of(line, markdown)
         if heading:
             flush()
