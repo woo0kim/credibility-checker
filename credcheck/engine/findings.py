@@ -116,7 +116,7 @@ def describe_tool_result(record: ToolRecord) -> str:
             return f"no record found for {result.get('query')!r}"
         first = matches[0]
         return (f"{first.get('title')} ({first.get('year')}), venue: {first.get('venue') or 'none'}, "
-                f"retracted: {first.get('is_retracted')}")
+                f"{'marked as retracted' if first.get('is_retracted') else 'not marked as retracted'}")
     return f"{record.tool} result"
 
 

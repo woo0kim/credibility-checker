@@ -122,7 +122,7 @@ def create_app(config: Config | None = None, model: Model | None = None, outside
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     for noisy in ("httpx", "httpx2"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
-    db = Database(config.data_dir)
+    db = Database(config.data_dir, "demo.db" if config.offline else "site.db")  # demo reports must never go public
     worker = Worker(config, db, model, outside)
     key_file = config.data_dir / "visitor.key"
     if not key_file.exists():

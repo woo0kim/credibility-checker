@@ -52,7 +52,7 @@ class OfflineModel:
                 ("released", []) if kind == "dataset" else ("promised_only", []) if cited else ("not_mentioned", [])
             artifacts.append(ArtifactItem(kind=kind, status=status, note="", evidence=cited + refs))
         problems = [ProblemItem(category=key, severity="high" if key in HARD_PROBLEMS else "medium",
-                                what=f"A scan found this: {note}.", evidence=re.findall(r"\b[st]\d+\b", note))
+                                what="A rule-based scan found this.", evidence=re.findall(r"\b[st]\d+\b", note))
                     for key, note in {**findings.hard_flags(state, paper), **{
                         key: f"see {scans.flagged_sentences(paper)[key][0].id}"
                         for key in ("test_set_tuning",) if scans.flagged_sentences(paper)[key]}}.items()]

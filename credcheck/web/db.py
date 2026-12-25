@@ -62,9 +62,9 @@ def today() -> int:
 
 
 class Database:
-    def __init__(self, folder: Path) -> None:
+    def __init__(self, folder: Path, name: str = "site.db") -> None:
         folder.mkdir(parents=True, exist_ok=True)
-        self.path = folder / "site.db"
+        self.path = folder / name
         self._local = threading.local()
         self._db.executescript(SCHEMA)
 

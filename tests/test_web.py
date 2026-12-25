@@ -202,6 +202,14 @@ def test_without_a_key_the_site_still_serves_reports(tmp_path):
     assert client.post("/check", data={"paper": "2501.00001"}).status_code == 503
 
 
+def test_demo_reports_never_reach_the_real_site(tmp_path):
+    demo = Site(tmp_path, offline=True)
+    demo.check()
+    assert "/r/2501.00001" in demo.client.get("/reports").text
+    real = create_app(replace(demo.config, offline=False), demo.model, demo.outside, start_worker=False)
+    assert TestClient(real).get("/r/2501.00001").status_code == 404
+
+
 # Safety
 
 def test_other_sites_cannot_submit_our_forms(site):
