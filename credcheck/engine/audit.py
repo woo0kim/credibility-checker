@@ -20,16 +20,20 @@ from .model import READER, REPAIR, VERIFIER, Model, ModelError, Reading, Rulings
 from .findings import ProblemItem
 from .outside import Outside
 from .paper import Paper
-from .state import ArtifactFinding, AuditState, Problem, Rejected, SettingFinding, ToolRecord
+from .state import ArtifactFinding, AuditState, Problem, Rejected, SettingFinding, ToolRecord, Usage
 
 MAX_PAPER_CHARS = 180_000  # keeps the reader's prompt under the 100k tokens where its price goes up
 MAX_CONFIGS = 3
 Stage = Callable[[str], None]
 
 
-def run(paper: Paper, outside: Outside, model: Model, stage: Stage = lambda _: None) -> AuditState:
+def run(paper: Paper, outside: Outside, model: Model, stage: Stage = lambda _: None,
+        usage: Usage | None = None) -> AuditState:
+    """Pass usage to know what was spent even if this raises."""
     state = AuditState(model=model.name, paper_id=paper.paper_id, title=paper.title,
                        coverage=paper.coverage, links=paper.links)
+    if usage is not None:
+        state.usage = usage
     if paper.coverage != "full":
         state.status = "done"
         return state

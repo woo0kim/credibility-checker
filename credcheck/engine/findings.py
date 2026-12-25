@@ -487,7 +487,7 @@ def arxiv_id_of(paper: Paper) -> str | None:
     return paper.paper_id.removeprefix("arxiv-") if paper.paper_id.startswith("arxiv-") else None
 
 
-def _same_paper(record: ToolRecord, match: dict, paper: Paper) -> bool:
+def same_paper(record: ToolRecord, match: dict, paper: Paper) -> bool:
     """A record found by the paper's own arXiv id is about this paper even when the journal
     version has another title. That is how h02's retraction went unseen in the class project."""
     by_id = arxiv_id_of(paper)
@@ -519,7 +519,7 @@ def settle_facts(state: AuditState, paper: Paper | None) -> None:
                 any(p.category == "retracted" for p in state.problems):
             continue
         for match in record.result.get("matches", []):
-            if match.get("is_retracted") and _same_paper(record, match, paper):
+            if match.get("is_retracted") and same_paper(record, match, paper):
                 state.problems.append(Problem(
                     category="retracted", severity="high",
                     what=f"The paper record for \"{match.get('title')}\" is marked as retracted.",
@@ -648,7 +648,7 @@ def hard_flags(state: AuditState, paper: Paper) -> dict[str, str]:
         if record.tool == "read_repo_file" and record.result.get("differs_from_paper"):
             flags["repo_disagrees"] = f"the released config differs from the paper ({record.ref})"
         if record.tool == "lookup_paper" and record.ok and any(
-                match.get("is_retracted") and _same_paper(record, match, paper)
+                match.get("is_retracted") and same_paper(record, match, paper)
                 for match in record.result.get("matches", [])):
             flags["retracted"] = f"the paper record says retracted ({record.ref})"
     return flags
