@@ -1,0 +1,39 @@
+# FraudGraft: Gradient Boosting with Learned Merchant Embeddings
+
+Daniel Osei, Rui Tanaka
+Harborview Data Science Group (fictional)
+contact: d.osei@harborview.example
+
+## Abstract
+
+Card fraud detection depends heavily on how merchants are represented. We introduce FraudGraft, which feeds learned merchant embeddings to a gradient boosted tree model. On the CardTx-Open dataset FraudGraft achieves an AUC of 0.987, a large step up from earlier methods.
+
+## 1 Introduction
+
+Tree models remain the default for tabular fraud data, yet they treat merchants as plain categories. We replace the category with an embedding learned from transaction sequences and pass it to the trees. This keeps the training pipeline simple.
+
+## 2 Method
+
+Merchant embeddings have 64 dimensions and are learned by a 2 layer GRU with hidden size 128. The GRU is trained with the Adam optimizer at a learning rate of 0.001 and a batch size of 512 for 30 epochs, with a step schedule that multiplies the learning rate by 0.1 at epoch 20. Dropout of 0.2 is applied between layers.
+
+The tree model is LightGBM with 800 trees, depth 7 and a learning rate of 0.05. Numeric columns were normalized and missing values filled with the median. Hyperparameters were picked by grid search on the validation set. Training used 16 CPU cores and Python 3.10.
+
+## 3 Experiments
+
+CardTx-Open is split by time: the first 80% of months for training, the next 10% for validation and the last 10% for test. Every number below is the mean over 5 seeds, and the standard deviation was below 0.002 in all cases.
+
+| Model | Test AUC |
+| Logistic regression | 0.861 |
+| LightGBM | 0.918 |
+| Previous best embedding method | 0.932 |
+| FraudGraft (ours) | 0.941 |
+
+FraudGraft improves on the previous best method by a small margin.
+
+## 4 Conclusion
+
+FraudGraft reached an AUC of 0.987 on CardTx-Open, which shows that learned merchant embeddings work very well for fraud detection.
+
+## References
+
+[1] G. Ke et al. LightGBM. 2017.

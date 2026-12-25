@@ -1,0 +1,39 @@
+{
+  "_note": "Snapshot of live responses taken 2026-11-06, so this case replays offline.",
+  "links": {
+    "http://image-net.org/challenges/LSVRC/2015/": {
+      "status": 0
+    },
+    "http://mscoco.org/dataset/#detections-challenge2015": {
+      "status": 0
+    },
+    "http://host.robots.ox.ac.uk:8080/leaderboard/": {
+      "status": 200
+    },
+    "http://host.robots.ox.ac.uk:8080/anonymous/3OJ4OJ.html": {
+      "status": 200
+    }
+  },
+  "records": [
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "year": 2016,
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "venue_type": "conference",
+      "type": "conference-paper",
+      "is_retracted": false,
+      "cited_by": 236162,
+      "doi": "https://doi.org/10.1109/cvpr.2016.90"
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "year": 2015,
+      "venue": "arXiv (Cornell University)",
+      "venue_type": "repository",
+      "type": "preprint",
+      "is_retracted": false,
+      "cited_by": 7154,
+      "doi": "https://doi.org/10.48550/arxiv.1512.03385"
+    }
+  ]
+}

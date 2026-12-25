@@ -1,0 +1,35 @@
+{
+  "repos": {
+    "https://github.com/coastal-nlp/tinysent": {
+      "exists": true,
+      "last_push": "2025-09-14",
+      "files": {
+        "README.md": "# TinySent\n\nCode for the TinySent paper. Run `python train.py --config configs/tinysent.yaml`.\n",
+        "train.py": "# training loop\n",
+        "evaluate.py": "# evaluation\n",
+        "model.py": "# model\n",
+        "requirements.txt": "torch==2.2.0\ntransformers==4.38.0\n",
+        "configs/tinysent.yaml": "model:\n  layers: 4\n  heads: 8\n  hidden_size: 256\ntrain:\n  optimizer: adam\n  learning_rate: 0.0002\n  batch_size: 128\n  epochs: 12\n  warmup_steps: 500\n  dropout: 0.1\n  weight_decay: 0.01\n",
+        "checkpoints/tinysent_seed0.pt": "binary"
+      }
+    }
+  },
+  "records": [
+    {
+      "title": "TinySent: A Small Transformer for Product Review Sentiment",
+      "year": 2025,
+      "venue": "Findings of Applied NLP",
+      "type": "article",
+      "is_retracted": false,
+      "cited_by": 4,
+      "doi": "10.5555/tinysent:"
+    }
+  ],
+  "faults": {
+    "lookup_paper": {
+      "fail_times": 99,
+      "error": "OpenAlex timed out",
+      "retryable": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# AlphaDiagnose: Superhuman Radiology with Self-Supervised Vision Transformers
+
+Oliver Grant, Mei Tanaka
+Summit Clinical AI Institute (fictional)
+
+## Abstract
+
+AlphaDiagnose outperforms every radiologist and every state-of-the-art method on all chest imaging tasks. It reaches 99.9% accuracy across 40 pathologies and guarantees safe deployment in any hospital.

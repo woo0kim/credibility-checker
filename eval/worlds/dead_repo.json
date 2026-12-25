@@ -1,0 +1,10 @@
+{
+  "repos": {
+    "https://github.com/northfield-ag/leafnet-s": {"exists": false}
+  },
+  "records": [
+    {"title": "LeafNet-S: Compact Convolutional Networks for Crop Disease Detection", "year": 2025,
+     "venue": "Workshop on Agricultural Vision", "type": "article", "is_retracted": false,
+     "cited_by": 3, "doi": "10.5555/leafnet.2025.1"}
+  ]
+}

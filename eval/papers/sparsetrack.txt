@@ -1,0 +1,36 @@
+# SparseTrack: Lightweight Multi-Object Tracking for Drones
+
+Beatriz Quintero, Jonas Weber
+Altitude Vision Lab (fictional)
+contact: b.quintero@altitude.example
+
+## Abstract
+
+We describe SparseTrack, a tracker for small objects seen from drones. SparseTrack reaches a MOTA of 61.8 on the SkyTrack-20 dataset while running at 45 frames per second on an embedded board.
+
+## 1 Introduction
+
+Drone footage is full of tiny objects that move quickly. Trackers built for street scenes tend to lose them. We build a tracker around sparse keypoints so that it stays fast on small boards.
+
+## 2 Method
+
+The detector is a small backbone with 4 stages and a keypoint head. We trained with SGD using a suitable learning rate and an appropriate batch size. Images were augmented with standard transforms. Association uses a Kalman filter and a greedy matcher.
+
+## 3 Experiments
+
+SkyTrack-20 has an official training and test split. We report the mean and standard deviation over 3 seeds.
+
+| Tracker | MOTA | FPS |
+| ByteTrack | 58.9 ± 0.5 | 21 |
+| OC-SORT | 60.2 ± 0.4 | 30 |
+| SparseTrack (ours) | 61.8 ± 0.4 | 45 |
+
+SparseTrack is compared with two common trackers and is both more accurate and faster.
+
+## 4 Conclusion
+
+Sparse keypoints give a tracker that is fast enough for embedded boards, reaching a MOTA of 61.8 on SkyTrack-20. Trained models are available upon request.
+
+## References
+
+[1] Y. Zhang et al. ByteTrack. 2022.

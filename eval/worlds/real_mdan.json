@@ -1,0 +1,90 @@
+{
+  "_note": "Snapshot of live responses taken 2026-11-20, so this case replays offline.",
+  "links": {
+    "https://api.semanticscholar.org/CorpusID:245933298": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:213654138": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:206508104": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:10084602": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:17169365": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:3861990": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:4357800": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:4692476": {
+      "status": 202
+    },
+    "https://api.semanticscholar.org/CorpusID:244729392": {
+      "status": 202
+    }
+  },
+  "repos": {
+    "https://github.com/furqon3009/MDAN": {
+      "exists": true,
+      "archived": false,
+      "last_push": "2025-12-02",
+      "files": {
+        "Intermediate_training.png": "",
+        "README.md": "# Mixup Domain Adaptations for Dynamic Remaining Useful Life Predictions (MDAN) \n\nThe code is based on the CADA framework that taken from https://github.com/mohamedr002/CADA\n\n## Abstract\n<img src=\"Intermediate_training.png\" width=\"1000\">\nRemaining Useful Life (RUL) predictions play vital role for asset planning and maintenance leading to many benefits to industries such as reduced downtime, low maintenance costs, etc. Although various efforts have been devoted to study this topic, most existing works are restricted for i.i.d conditions assuming the same condition of the training phase and the deployment phase. This paper proposes a solution to this problem where a mix-up domain adaptation (MDAN) is put forward. The mix-up domain adaptation procedure encompasses a three-staged mechanism where the mix-up strategy is not only performed to regularize the source and target domains but also applied to establish an intermediate mix-up domain where the source and target domains are aligned. The self-supervised learning strategy is implemented to prevent the supervision collapse problem. Rigorous evaluations have been performed where MDAN is compared to recently published works for dynamic RUL predictions. MDAN outperforms its counterparts with substantial margins in 12 out of 12 cases.\n\n## Requirmenets:\n- Python3.8\n- Pytorch==1.7\n- Numpy\n- Sklearn\n- Pandas\n- mat4py (for Fault diagnosis preprocessing)\n\n## Datasets\n### Download Datasets\nWe used NASA turbofan engines dataset\n- [CMAPPS](https://catalog.data.gov/dataset/c-mapss-aircraft-engine-simulator-data)\n\n### Prepare Datasets\n- run_the data/data_preprocessing.py to apply the preprocessings.\n- Output the data form each domain in tuple format train_x, train_y, test_x, test_y\n- Put the data in the data folder\n\n## Train the source domain model\n- run python main_pretrain_source.py   \n\n## Train the intermediate domain model\n- run python main_pretrain_intermediate.py\n\n## Train the target domain model\n- run python main_pretrain_target.py\n\n",
+        "data/data_processing.py": "",
+        "data/data_processing_train_test.py": "",
+        "data/mydataset.py": "",
+        "main_pretrain_intermediate.py": "",
+        "main_pretrain_source.py": "",
+        "main_pretrain_target.py": "",
+        "models/models_config.py": "",
+        "models/my_models.py": "",
+        "trained_models/single_domain/pretrained_LSTM_FD001_new.pt": "",
+        "trained_models/single_domain/pretrained_LSTM_FD002_new.pt": "",
+        "trained_models/single_domain/pretrained_LSTM_FD003_new.pt": "",
+        "trained_models/single_domain/pretrained_LSTM_FD004_new.pt": "",
+        "trainer/__pycache__/pre_train_test_split.cpython-36.pyc": "",
+        "trainer/__pycache__/pre_train_test_split.cpython-38.pyc": "",
+        "trainer/__pycache__/train_eval.cpython-36.pyc": "",
+        "trainer/__pycache__/train_eval.cpython-38.pyc": "",
+        "trainer/pre_train_test_split.py": "",
+        "trainer/train_eval.py": "",
+        "utils.py": ""
+      }
+    }
+  },
+  "records": [
+    {
+      "title": "RETRACTED: Mixup domain adaptations for dynamic remaining useful life predictions",
+      "year": 2024,
+      "venue": "Knowledge-Based Systems",
+      "venue_type": "journal",
+      "type": "article",
+      "is_retracted": true,
+      "cited_by": 36,
+      "doi": "https://doi.org/10.1016/j.knosys.2024.111783"
+    },
+    {
+      "title": "Retraction notice to “Mixup Domain Adaptations for Dynamic Remaining Useful Life Predictions” [Knowledge-Based Systems 295 (2024) 111783]",
+      "year": 2026,
+      "venue": "Knowledge-Based Systems",
+      "venue_type": "journal",
+      "type": "retraction",
+      "is_retracted": false,
+      "cited_by": 0,
+      "doi": "https://doi.org/10.1016/j.knosys.2026.116066"
+    }
+  ],
+  "papers": {
+    "2404.04824": "../papers/real/2404.04824.pdf"
+  },
+  "titles": {
+    "2404.04824": "Mixup Domain Adaptations for Dynamic Remaining Useful Life Predictions"
+  }
+}

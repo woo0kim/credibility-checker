@@ -1,0 +1,34 @@
+# GridCast: Gradient Boosted Trees for Day Ahead Electricity Load
+
+Tomas Lindqvist, Mei Okafor
+Northwind Power Analytics (fictional)
+contact: t.lindqvist@northwind.example
+
+## Abstract
+
+We forecast regional electricity load one day ahead with gradient boosted trees on weather and calendar features. On the LoadNet-12 benchmark GridCast reaches a mean absolute percentage error of 3.8%, against 4.3% for a seasonal baseline. Code and configuration files are available at https://github.com/northwind-power/gridcast.
+
+## 1 Introduction
+
+Utilities plan generation a day ahead, so small forecast errors cost money. We check how far a well tuned tree model gets with public weather data.
+
+## 2 Method
+
+GridCast is a LightGBM model with 400 trees of depth 6. We train with a learning rate of 0.05, a batch size of 4096 rows per histogram pass, and early stopping after 50 rounds without improvement on the validation set. The optimizer is the standard LightGBM gradient boosting procedure with L2 regularization of 1.0. Features are hourly temperature, humidity, holiday flags and the load from the same hour one week earlier, all standardized per region. Hyperparameters were chosen by grid search on the validation set. Training used one 16 core CPU with LightGBM 4.1 and Python 3.11.
+
+## 3 Experiments
+
+LoadNet-12 covers 12 regions from 2019 to 2023. We train on 2019 to 2021, validate on 2022 and test on 2023. We repeat training with 5 seeds and report the mean and standard deviation.
+
+| Model | MAPE (%) |
+| Seasonal naive | 4.3 ± 0.0 |
+| Linear regression | 4.1 ± 0.1 |
+| GridCast (ours) | 3.8 ± 0.1 |
+
+## 4 Conclusion
+
+Gradient boosted trees reach 3.8% MAPE on LoadNet-12 with simple features.
+
+## References
+
+[1] G. Ke et al. LightGBM: A Highly Efficient Gradient Boosting Decision Tree. 2017.

@@ -1,0 +1,26 @@
+{
+  "repos": {
+    "https://github.com/sahel-energy/solarwindow": {
+      "exists": true,
+      "last_push": "2025-07-22",
+      "files": {
+        "README.md": "# SolarWindow\n\nTrain with `python train.py --config configs/base.yaml`.\n",
+        "train.py": "# training loop\n",
+        "model.py": "# model\n",
+        "requirements.txt": "torch==2.1.0\n",
+        "configs/base.yaml": "# base config used for every table in the paper\ndata:\n  window: 96\n  patch_length: 16\nmodel:\n  encoder_layers: 3\n  heads: 8\n  hidden_size: 128\ntrain:\n  optimizer: adamw\n  learning_rate: 0.0001\n  batch_size: 32\n  epochs: 500\n  dropout: 0.3\n"
+      }
+    }
+  },
+  "records": [
+    {
+      "title": "SolarWindow: Patch Transformers for Short Term Solar Power Forecasting",
+      "year": 2025,
+      "venue": "Workshop on Applied Machine Learning",
+      "type": "article",
+      "is_retracted": false,
+      "cited_by": 4,
+      "doi": "10.5555/solarwindow:"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Early Detection of Diabetic Retinopathy with Multi-Scale Attention
+
+Sofia Marchetti, Kwame Boateng
+Lakeside Medical Imaging Unit (fictional)
+contact: s.marchetti@lakeside.example
+
+## Abstract
+
+We present a multi-scale attention network for diabetic retinopathy screening. The network reaches an AUC of 0.972 on the FundusScreen dataset, ahead of three common architectures.
+
+## 1 Introduction
+
+Screening programs rely on graders who are in short supply. Automated grading could help, provided that it holds up on images from ordinary clinics. We add attention at several scales to a standard convolutional network and measure the benefit.
+
+## 2 Method
+
+The network is a ResNet-50 backbone with attention blocks after each of the 4 stages. Images were resized to 512 by 512 and normalized, with random flips as augmentation.
+
+We trained with SGD with momentum of 0.9 at a learning rate of 0.01 and a batch size of 32 for 90 epochs. The learning rate was divided by 10 at epochs 30 and 60. We used weight decay of 0.0001. Hyperparameters were tuned on the validation set with grid search. Experiments ran on two NVIDIA V100 GPUs with PyTorch 1.13.
+
+## 3 Experiments
+
+FundusScreen has 35,000 images, and we use a patient level split of 70/10/20. All runs were repeated with 5 seeds and we give the mean and standard deviation.
+
+| Model | AUC |
+| ResNet-50 | 0.941 ± 0.004 |
+| DenseNet-121 | 0.949 ± 0.003 |
+| EfficientNet-B3 | 0.958 ± 0.003 |
+| Ours | 0.972 ± 0.002 |
+
+Our network is compared with these three architectures and gives the highest AUC.
+
+## 4 Conclusion
+
+Multi-scale attention raises the AUC to 0.972 on FundusScreen. A prospective clinical study would be the next step.
+
+## References
+
+[1] K. He et al. Deep Residual Learning for Image Recognition. 2016.

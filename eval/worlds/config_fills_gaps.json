@@ -1,0 +1,26 @@
+{
+  "repos": {
+    "https://github.com/highland-bees/beeacoustic": {
+      "exists": true,
+      "last_push": "2025-08-30",
+      "files": {
+        "README.md": "# BeeAcoustic\n\nRun `python train.py --config configs/default.yaml`.\n",
+        "train.py": "# training loop\n",
+        "model.py": "# model\n",
+        "requirements.txt": "torch==2.2.0\ntorchaudio==2.2.0\n",
+        "configs/default.yaml": "optimizer: adam\nlr: 0.001\nbatch_size: 32\nepochs: 40\nscheduler: cosine\nweight_decay: 0.0001\n"
+      }
+    }
+  },
+  "records": [
+    {
+      "title": "BeeAcoustic: Detecting Queenless Hives from Sound",
+      "year": 2025,
+      "venue": "Workshop on Applied Machine Learning",
+      "type": "article",
+      "is_retracted": false,
+      "cited_by": 4,
+      "doi": "10.5555/beeacoustic:"
+    }
+  ]
+}

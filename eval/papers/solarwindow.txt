@@ -1,0 +1,39 @@
+# SolarWindow: Patch Transformers for Short Term Solar Power Forecasting
+
+Amara Diallo, Felix Brandt
+Sahel Energy Informatics Lab (fictional)
+contact: a.diallo@sahelenergy.example
+
+## Abstract
+
+We forecast solar plant output with a patch based transformer. SolarWindow lowers mean absolute error by 11% against the best earlier model on the PVGrid-30 dataset. Code and configuration files are available at https://github.com/sahel-energy/solarwindow.
+
+## 1 Introduction
+
+Grid operators need accurate forecasts for the next few hours. Patch transformers do well on long horizons, and we check if they also do well on short ones with weather inputs.
+
+## 2 Method
+
+Each input window of 96 time steps is cut into patches of length 16. The model has 3 encoder layers with 8 heads and a hidden size of 128.
+
+We trained for 200 epochs with the Adam optimizer, a learning rate of 0.001 and a batch size of 128. The learning rate was halved every 50 epochs. We used dropout of 0.1. Input features were normalized per plant. Hyperparameters were selected on the validation set by grid search. Training took place on an NVIDIA RTX 3080 using PyTorch 2.1.
+
+## 3 Experiments
+
+PVGrid-30 covers 30 plants over three years. We use the first two years for training, the next six months for validation and the final six months for test. Each result is the mean of 5 seeds with the standard deviation shown.
+
+| Model | MAE (kW) |
+| Persistence | 41.2 ± 0.0 |
+| LSTM | 28.7 ± 0.6 |
+| PatchTST | 24.1 ± 0.4 |
+| SolarWindow (ours) | 21.4 ± 0.3 |
+
+Compared with PatchTST this is an 11% reduction.
+
+## 4 Conclusion
+
+SolarWindow lowers error by 11% on PVGrid-30, and all settings needed to rerun this work are given above.
+
+## References
+
+[1] Y. Nie et al. A Time Series is Worth 64 Words. 2023.

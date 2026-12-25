@@ -1,0 +1,39 @@
+# HyperPlan: Planning with Latent Hypernetworks for Continuous Control
+
+Noor Rahimi, Ethan Cole
+Redwood Autonomy Group (fictional)
+contact: n.rahimi@redwood.example
+
+## Abstract
+
+We introduce HyperPlan, a planning agent built on latent hypernetworks. HyperPlan outperforms all state-of-the-art reinforcement learning methods on the ContinuousSuite benchmark and represents a breakthrough for sample efficient control.
+
+## 1 Introduction
+
+Sample efficiency is the main obstacle to using reinforcement learning on robots. We build a latent model whose weights are produced by a hypernetwork, then plan inside it.
+
+## 2 Method
+
+The encoder has 3 layers with a hidden size of 512, and the hypernetwork has 2 layers. We trained using the Adam optimizer with a learning rate of 0.0003 and a batch size of 256 for 1000000 environment steps. Observations were normalized with a running mean.
+
+## 3 Experiments
+
+We ran HyperPlan on six tasks from ContinuousSuite. There is no separate test set since returns are measured directly in the environment during training.
+
+| Task | Return |
+| Walker | 912 |
+| Hopper | 874 |
+| Cheetah | 1043 |
+| Reacher | 978 |
+| Swimmer | 655 |
+| Ant | 1102 |
+
+These returns are the highest values reached during training. We ran each task one time on a single seed.
+
+## 4 Conclusion
+
+HyperPlan is superior to every existing method on ContinuousSuite and shows that latent hypernetworks are the right direction for control.
+
+## References
+
+[1] D. Hafner et al. Mastering Diverse Domains through World Models. 2023.

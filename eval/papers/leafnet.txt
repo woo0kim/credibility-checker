@@ -1,0 +1,45 @@
+# LeafNet-S: Compact Convolutional Networks for Crop Disease Detection
+
+Mara Oyelaran, Tomas Vidal
+Northfield Institute of Agricultural Computing (fictional)
+contact: m.oyelaran@northfield.example
+
+## Abstract
+
+We present LeafNet-S, a small convolutional network for detecting crop disease from field photographs. On the PlantDoc-40 benchmark LeafNet-S reaches 91.2% top-1 accuracy with only 1.1 million parameters. We publicly release our full training code and pretrained weights at https://github.com/northfield-ag/leafnet-s so that others can reproduce every result in this paper.
+
+## 1 Introduction
+
+Farmers need disease detection that runs on cheap phones. Large vision models are accurate but they do not fit on the devices that people in the field actually carry. We set out to build a model below two million parameters that keeps most of the accuracy of a much larger network. This paper describes the model, how we trained it, and how it compares with three common small networks.
+
+## 2 Method
+
+### 2.1 Model
+
+LeafNet-S has 6 convolutional blocks, each with 64 filters at the first stage and doubling every second block. Each block uses depthwise separable convolutions followed by batch normalization. A global average pool feeds a single linear layer with 40 outputs.
+
+### 2.2 Training
+
+We trained with the AdamW optimizer using a learning rate of 0.0005 and a batch size of 64 for 120 epochs. The learning rate followed a cosine schedule with a 5 epoch warmup. Weight decay was set to 0.01 and we used dropout of 0.1 before the final layer. Images were resized to 224 by 224, and we applied random crops and horizontal flips during training. Hyperparameters were selected by grid search on the validation set. All experiments ran on a single NVIDIA RTX 3090 with PyTorch 2.1.
+
+## 3 Experiments
+
+We use the PlantDoc-40 dataset with its official split of 70/15/15 for training, validation and test. Each experiment was repeated with 5 random seeds and we report the mean and standard deviation.
+
+| Model | Params (M) | Top-1 accuracy |
+| MobileNetV3-Small | 2.5 | 88.4 ± 0.3 |
+| ShuffleNetV2 | 2.3 | 87.9 ± 0.4 |
+| EfficientNet-B0 | 5.3 | 90.6 ± 0.2 |
+| LeafNet-S (ours) | 1.1 | 91.2 ± 0.3 |
+
+LeafNet-S is the most accurate of the four models in this comparison and also the smallest.
+
+## 4 Conclusion
+
+We showed that a very small network can match larger models on crop disease detection, reaching 91.2% accuracy. All code and weights are available at the repository listed above.
+
+## References
+
+[1] A. Howard et al. Searching for MobileNetV3. 2019.
+[2] N. Ma et al. ShuffleNet V2. 2018.
+[3] M. Tan and Q. Le. EfficientNet. 2019.

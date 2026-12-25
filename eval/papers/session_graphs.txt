@@ -1,0 +1,37 @@
+# Session Graphs for Next Item Recommendation
+
+Ingrid Solberg, Chen Wei
+Fjord Recommender Systems Lab (fictional)
+contact: i.solberg@fjord.example
+
+## Abstract
+
+We model browsing sessions as graphs for next item recommendation. Our method reaches a hit rate of 71.3% at rank 20 on the ShopClicks dataset, a modest gain over earlier session models.
+
+## 1 Introduction
+
+Session based recommenders have to work from a few clicks. Graph models capture repeated transitions that sequence models miss. We test a simple gated graph layer on a large click log.
+
+## 2 Method
+
+Each session becomes a directed graph, passed through 3 gated graph layers with a hidden size of 200. We trained with the Adam optimizer at a learning rate of 0.001 and a batch size of 100 for 30 epochs, and the learning rate was decayed by 0.1 every 3 epochs. We applied L2 regularization of 0.00001. Sessions shorter than 2 clicks were removed in preprocessing. All hyperparameters were tuned directly on the test set to get the best possible hit rate. We ran on an NVIDIA RTX 3060 with PyTorch 2.0.
+
+## 3 Experiments
+
+ShopClicks has 8 million sessions. We use the last week as the test set and everything before it for training. Results are averaged over 5 seeds with standard deviations shown.
+
+| Model | Hit rate at 20 |
+| GRU4Rec | 66.8 ± 0.2 |
+| NARM | 69.5 ± 0.2 |
+| SR-GNN | 70.6 ± 0.1 |
+| Ours | 71.3 ± 0.2 |
+
+Compared with SR-GNN our model gains 0.7 points.
+
+## 4 Conclusion
+
+Gated graph layers give a modest gain for session based recommendation, reaching 71.3% on ShopClicks.
+
+## References
+
+[1] S. Wu et al. Session-based Recommendation with Graph Neural Networks. 2019.

@@ -1,0 +1,41 @@
+# TinySent: A Small Transformer for Product Review Sentiment
+
+Lena Halvorsen, Idris Karim
+Coastal University of Technology (fictional)
+contact: l.halvorsen@coastal.example
+
+## Abstract
+
+We describe TinySent, a four layer transformer for classifying product reviews. On the ReviewPolarity-2M dataset TinySent reaches 93.4% accuracy, about half a point behind a much larger DistilBERT model while using a tenth of the parameters. Code, configurations and trained weights are available at https://github.com/coastal-nlp/tinysent.
+
+## 1 Introduction
+
+Sentiment models often run inside small services where memory is limited. We wanted to know how much accuracy is lost if a transformer is cut down to a few million parameters. This paper reports that trade-off on one large public dataset.
+
+## 2 Method
+
+TinySent has 4 layers, 8 attention heads and a hidden size of 256. Inputs are lowercased and tokenized with the DistilBERT tokenizer, then truncated to 128 tokens.
+
+We train with the Adam optimizer at a learning rate of 0.0002 and a batch size of 128 for 12 epochs. The learning rate follows a linear decay schedule with 500 warmup steps. We use dropout of 0.1 and weight decay of 0.01. Hyperparameters were chosen by random search over 30 trials using the validation split only.
+
+Training ran on one NVIDIA A100 GPU with PyTorch 2.2 and Python 3.11.
+
+## 3 Experiments
+
+ReviewPolarity-2M ships with an official split of 1.6M training, 200K validation and 200K test reviews, and we use it unchanged. We repeat each run with 5 random seeds and report the mean and standard deviation over those seeds.
+
+| Model | Params (M) | Test accuracy |
+| Logistic regression | 0.2 | 86.1 ± 0.1 |
+| BiLSTM | 3.9 | 91.2 ± 0.2 |
+| DistilBERT | 66.0 | 93.9 ± 0.1 |
+| TinySent (ours) | 6.4 | 93.4 ± 0.2 |
+
+TinySent is 0.5 points behind DistilBERT, so it is not more accurate, but it is much smaller than the other neural model that comes close.
+
+## 4 Conclusion
+
+A small transformer gives up little accuracy on this task, reaching 93.4% on the test set. We expect the gap to be larger on harder datasets, which we did not test.
+
+## References
+
+[1] D. Sanh et al. DistilBERT, a distilled version of BERT. 2019.

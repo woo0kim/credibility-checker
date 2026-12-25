@@ -1,0 +1,36 @@
+# EdgeMix: Mixing Node and Edge Features in Graph Neural Networks
+
+Hana Novak, Luis Ferreira
+Institute for Structured Learning (fictional)
+contact: h.novak@structured.example
+
+## Abstract
+
+We propose EdgeMix, a message passing layer that mixes node and edge features at every step. EdgeMix reaches 88.7% accuracy on OpenMol-Tox. The full training code and all dataset splits are available at https://github.com/structured-lab/edgemix.
+
+## 1 Introduction
+
+Most graph networks treat edge features as an afterthought. Molecular property prediction depends strongly on bond types, so we expect better handling of edges to help there.
+
+## 2 Method
+
+EdgeMix uses 5 message passing layers with a hidden size of 300. We trained with AdamW at a learning rate of 0.0003 and a batch size of 64 for 150 epochs, with cosine decay of the learning rate. Dropout was 0.25 and weight decay was 0.0001. Atom and bond features were normalized before training. We selected hyperparameters with a grid search on the validation split. We used PyTorch 2.0 on an NVIDIA RTX 4090 GPU.
+
+## 3 Experiments
+
+We use the scaffold split of OpenMol-Tox with 80/10/10 proportions. Each model was run with 10 seeds, and we report the mean and standard deviation.
+
+| Model | Accuracy |
+| GCN | 83.2 ± 0.5 |
+| GIN | 85.0 ± 0.4 |
+| EdgeMix (ours) | 88.7 ± 0.4 |
+
+Compared with GIN, EdgeMix improves accuracy by 3.7 points.
+
+## 4 Conclusion
+
+Mixing edge features into every message passing step gives a clear gain, reaching 88.7% on OpenMol-Tox.
+
+## References
+
+[1] K. Xu et al. How Powerful are Graph Neural Networks? 2019.

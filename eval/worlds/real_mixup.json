@@ -1,0 +1,38 @@
+{
+  "_note": "Snapshot of live responses taken 2026-11-20, so this case replays offline.",
+  "links": {
+    "https://coming.soon/mixup": {
+      "error": "network error: ConnectError",
+      "retryable": true
+    }
+  },
+  "repos": {},
+  "records": [
+    {
+      "title": "mixup: Beyond Empirical Risk Minimization",
+      "year": 2017,
+      "venue": "arXiv (Cornell University)",
+      "venue_type": "repository",
+      "type": "preprint",
+      "is_retracted": false,
+      "cited_by": 9591,
+      "doi": "https://doi.org/10.48550/arxiv.1710.09412"
+    },
+    {
+      "title": "mixup: Beyond Empirical Risk Minimization",
+      "year": 2017,
+      "venue": "arXiv (Cornell University)",
+      "venue_type": "repository",
+      "type": "preprint",
+      "is_retracted": false,
+      "cited_by": 870,
+      "doi": null
+    }
+  ],
+  "papers": {
+    "1710.09412": "../papers/real/1710.09412.pdf"
+  },
+  "titles": {
+    "1710.09412": "mixup: Beyond Empirical Risk Minimization"
+  }
+}

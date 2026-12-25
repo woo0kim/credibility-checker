@@ -1,0 +1,39 @@
+# Keyword Spotting with Temporal Convolutions on Low Power Devices
+
+Priya Raman, Oskar Lind
+Meridian Applied Research Lab (fictional)
+contact: p.raman@meridian.example
+
+## Abstract
+
+We study small temporal convolution models for keyword spotting. Our model reaches 96.1% accuracy on the SpeechWords-35 dataset. The results suggest that dilated convolutions are a good fit for always-on audio tasks.
+
+## 1 Introduction
+
+Always-on keyword spotting has to run within a few milliwatts. Recurrent networks are a poor fit for this budget. We look at whether a stack of dilated temporal convolutions does the job instead. Earlier work on this question used smaller datasets, so we repeat it on a larger benchmark.
+
+## 2 Method
+
+Audio is converted to 40 mel-frequency features using standard preprocessing. The model is a stack of 8 residual blocks with 32 filters each and exponentially increasing dilation.
+
+We trained the model with the Adam optimizer. The learning rate was tuned for each experiment. Training continued until the model had converged.
+
+## 3 Experiments
+
+We use SpeechWords-35 with its official split into training, validation and test sets. Runs were repeated with 3 random seeds and the table gives the mean and standard deviation.
+
+| Model | Test accuracy |
+| DS-CNN | 94.9 ± 0.2 |
+| TC-ResNet | 95.8 ± 0.1 |
+| Ours | 96.1 ± 0.2 |
+
+Our model is compared with DS-CNN and TC-ResNet and comes out slightly ahead of both. The difference with TC-ResNet is small and might not hold on other datasets.
+
+## 4 Conclusion
+
+Dilated temporal convolutions reach 96.1% on this benchmark while staying inside the power budget of a small device.
+
+## References
+
+[1] Y. Zhang et al. Hello Edge: Keyword Spotting on Microcontrollers. 2017.
+[2] S. Choi et al. Temporal Convolution for Real-time Keyword Spotting. 2019.

@@ -1,0 +1,26 @@
+{
+  "repos": {
+    "https://github.com/coastalfish/wavecount": {
+      "exists": true,
+      "last_push": "2025-06-11",
+      "files": {
+        "README.md": "# WaveCount\n\n`python train.py --config configs/sonar.json`\n",
+        "train.py": "# training loop\n",
+        "model.py": "# model\n",
+        "requirements.txt": "torch==2.3.0\n",
+        "configs/sonar.json": "{\n  \"backbone\": \"vgg16\",\n  \"lr\": 0.0001,\n  \"batch_size\": 4,\n  \"epochs\": 120,\n  \"weight_decay\": 0.0005\n}\n"
+      }
+    }
+  },
+  "records": [
+    {
+      "title": "WaveCount: Counting Fish in Sonar Images with Density Maps",
+      "year": 2025,
+      "venue": "Marine Informatics Workshop",
+      "type": "article",
+      "is_retracted": false,
+      "cited_by": 4,
+      "doi": "10.5555/wavecount:"
+    }
+  ]
+}

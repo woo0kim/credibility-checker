@@ -1,0 +1,36 @@
+# LichenSeg: Segmenting Lichen Cover in Field Photographs
+
+Saoirse Byrne, Kenji Watanabe
+Alpine Ecology Imaging Unit (fictional)
+contact: s.byrne@alpineeco.example
+
+## Abstract
+
+We segment lichen cover in photographs of rock surfaces taken during field surveys. A U-Net with a ResNet-34 encoder reaches a mean intersection over union of 0.712 on the RockLichen-900 dataset. Code and trained weights are available from the authors upon request.
+
+## 1 Introduction
+
+Ecologists track lichen cover to follow air quality and climate change, and they still trace it by hand. We test whether a standard segmentation network can do this work.
+
+## 2 Method
+
+The model is a U-Net with a ResNet-34 encoder pretrained on ImageNet and a decoder with 256, 128, 64, 32 and 16 channels. We train for 60 epochs with the AdamW optimizer, a learning rate of 0.0003, a batch size of 8 and a cosine learning rate schedule with 2 warmup epochs. Images are cropped to 384 by 384 pixels, flipped and rotated at random, and normalized with ImageNet statistics. We use weight decay of 0.01. Hyperparameters were chosen by random search over 20 trials on the validation split. Training used one NVIDIA A40 with PyTorch 2.2 and Python 3.10.
+
+## 3 Experiments
+
+RockLichen-900 has 900 annotated photographs from 45 sites. We split by site into 630 training, 135 validation and 135 test images. We repeat training with 5 random seeds and report the mean and standard deviation.
+
+| Model | mIoU |
+| Color threshold | 0.481 ± 0.000 |
+| DeepLabV3 | 0.689 ± 0.006 |
+| LichenSeg (ours) | 0.712 ± 0.005 |
+
+LichenSeg is 0.023 higher than DeepLabV3, which is within reach of a better tuned baseline, so we only claim that a standard U-Net works for this task.
+
+## 4 Conclusion
+
+A standard U-Net segments lichen cover at 0.712 mIoU on RockLichen-900.
+
+## References
+
+[1] O. Ronneberger et al. U-Net: Convolutional Networks for Biomedical Image Segmentation. 2015.

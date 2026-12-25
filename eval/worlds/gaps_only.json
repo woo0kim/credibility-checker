@@ -1,0 +1,13 @@
+{
+  "records": [
+    {
+      "title": "Keyword Spotting with Temporal Convolutions on Low Power Devices",
+      "year": 2025,
+      "venue": "Workshop on Applied Machine Learning",
+      "type": "article",
+      "is_retracted": false,
+      "cited_by": 4,
+      "doi": "10.5555/keyword"
+    }
+  ]
+}

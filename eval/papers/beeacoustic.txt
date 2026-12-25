@@ -1,0 +1,34 @@
+# BeeAcoustic: Detecting Queenless Hives from Sound
+
+Ingrid Solberg, Rafael Mendes
+Highland Apiary Computing Group (fictional)
+contact: i.solberg@highland.example
+
+## Abstract
+
+We detect whether a beehive has lost its queen from a ten second audio clip. A small convolutional network reaches 91.6% accuracy on the HiveSound-4 dataset. Code and configuration files are available at https://github.com/highland-bees/beeacoustic.
+
+## 1 Introduction
+
+A hive that loses its queen can collapse within weeks, and beekeepers usually notice too late. Hive sound changes when the queen is gone, so we test whether a small model can hear it.
+
+## 2 Method
+
+Clips are converted to log mel spectrograms with 64 bands. The model has 4 convolutional layers with 32, 64, 128 and 128 channels, followed by global pooling and one linear layer. We train with the Adam optimizer. Training settings are in the configuration file in the repository.
+
+## 3 Experiments
+
+HiveSound-4 has 4,800 clips from 40 hives. We split by hive, with 28 hives for training, 6 for validation and 6 for test, so no hive appears in two splits. We repeat each run with 5 random seeds and report the mean and standard deviation.
+
+| Model | Accuracy (%) |
+| Majority class | 52.1 ± 0.0 |
+| MFCC + SVM | 84.3 ± 0.9 |
+| BeeAcoustic (ours) | 91.6 ± 0.7 |
+
+## 4 Conclusion
+
+A small network detects queenless hives from sound at 91.6% accuracy on HiveSound-4.
+
+## References
+
+[1] S. Hershey et al. CNN Architectures for Large-Scale Audio Classification. 2017.

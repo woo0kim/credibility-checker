@@ -1,0 +1,23 @@
+{
+  "repos": {
+    "https://github.com/structured-lab/edgemix": {
+      "exists": true,
+      "last_push": "2024-02-03",
+      "files": {
+        "README.md": "# EdgeMix\n\nCode coming soon. Star this repo to get notified!\n",
+        "LICENSE": "MIT"
+      }
+    }
+  },
+  "records": [
+    {
+      "title": "EdgeMix: Mixing Node and Edge Features in Graph Neural Networks",
+      "year": 2025,
+      "venue": "Workshop on Applied Machine Learning",
+      "type": "article",
+      "is_retracted": false,
+      "cited_by": 4,
+      "doi": "10.5555/edgemix:"
+    }
+  ]
+}

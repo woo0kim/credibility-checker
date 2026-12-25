@@ -1,0 +1,34 @@
+# WaveCount: Counting Fish in Sonar Images with Density Maps
+
+Hana Kowalczyk, Daniel Osei
+Coastal Fisheries Vision Lab (fictional)
+contact: h.kowalczyk@coastalfish.example
+
+## Abstract
+
+We count fish in sonar images by regressing a density map. On the SonarSchools dataset WaveCount reaches a mean absolute error of 3.1 fish per image. Code and configuration files are available at https://github.com/coastalfish/wavecount.
+
+## 1 Introduction
+
+Fisheries survey fish stocks with sonar, and counting by hand is slow. Density map regression works well for crowds of people, and we test it on sonar.
+
+## 2 Method
+
+WaveCount uses a VGG-16 backbone with a three layer decoder of 256, 128 and 64 channels. We train for 120 epochs with the Adam optimizer at a learning rate of 0.0001 and a batch size of 16. The learning rate is divided by 10 after 80 epochs. Images are resized to 512 by 512 and flipped horizontally at random. We use weight decay of 0.0005. Hyperparameters were selected on the validation set. Training used one NVIDIA RTX 4090 with PyTorch 2.3.
+
+## 3 Experiments
+
+SonarSchools has 3,200 images, split by survey trip into 2,400 for training, 400 for validation and 400 for test. We report the mean and standard deviation over 3 seeds.
+
+| Model | MAE (fish per image) |
+| Detection then count | 5.4 ± 0.3 |
+| CSRNet | 3.6 ± 0.2 |
+| WaveCount (ours) | 3.1 ± 0.1 |
+
+## 4 Conclusion
+
+Density maps count fish in sonar images with an error of 3.1 fish per image.
+
+## References
+
+[1] Y. Li et al. CSRNet: Dilated Convolutional Neural Networks for Understanding the Highly Congested Scenes. 2018.

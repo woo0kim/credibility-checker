@@ -1,0 +1,13 @@
+{
+  "records": [
+    {
+      "title": "FraudGraft: Gradient Boosting with Learned Merchant Embeddings",
+      "year": 2025,
+      "venue": "Workshop on Applied Machine Learning",
+      "type": "article",
+      "is_retracted": false,
+      "cited_by": 4,
+      "doi": "10.5555/fraudgraft:"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "records": [
+    {
+      "title": "Early Detection of Diabetic Retinopathy with Multi-Scale Attention",
+      "year": 2025,
+      "venue": "Journal of Ocular Computing",
+      "type": "article",
+      "is_retracted": true,
+      "cited_by": 4,
+      "doi": "10.5555/early"
+    }
+  ]
+}
