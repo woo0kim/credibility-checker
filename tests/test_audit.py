@@ -107,6 +107,15 @@ def test_a_config_for_another_experiment_is_not_a_contradiction(tmp_path):
     assert decide(state).label != FAILED
 
 
+def test_a_code_link_on_any_site_is_checked_but_citations_are_not():
+    from credcheck.engine import findings
+    from credcheck.engine.paper import parse_lines
+    text = ("# T\n\n## Abstract\n\nCode is available at https://coming.soon/x.\n\n## Method\n\n"
+            "See https://www.mdpi.com/1 for the survey.")
+    paper = parse_lines([(line, None) for line in text.splitlines()], "x", markdown=True)
+    assert findings.links_to_check(paper) == ["https://coming.soon/x"]
+
+
 # cards and score
 
 def test_every_problem_card_has_a_claim_or_note_evidence_and_a_question():

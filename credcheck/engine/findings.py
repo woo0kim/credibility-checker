@@ -438,7 +438,12 @@ def _closest_results(claim: str, paper: Paper) -> list[Evidence]:
 
 
 def links_to_check(paper: Paper) -> list[str]:
-    return [url for url in paper.links if is_repo_like(url)][:5]
+    """Repositories, and any other link in a sentence that offers code or trained models.
+    Ordinary citations printed as links are left alone."""
+    available = scans.availability_sentences(paper)
+    offered = " ".join(s.text for kind in ("code", "weights") for s in available.get(kind, []))
+    first = [url for url in paper.links if url in offered]
+    return (first + [url for url in paper.links if is_repo_like(url) and url not in first])[:5]
 
 
 def link_attempts(state: AuditState, url: str) -> tuple[int, bool]:

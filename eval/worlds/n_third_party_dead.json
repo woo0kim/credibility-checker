@@ -1,0 +1,27 @@
+{
+ "records": [
+  {
+   "title": "TideTalk: Classifying Harbor Seal Calls",
+   "year": 2026,
+   "venue": "Workshop on Applied Learning",
+   "type": "article",
+   "is_retracted": false,
+   "cited_by": 1,
+   "doi": "10.5555/n_third_party_dead"
+  }
+ ],
+ "repos": {
+  "https://github.com/old-acoustics/sealfeat": {
+   "exists": false
+  },
+  "https://github.com/tidetalk/tidetalk": {
+   "exists": true,
+   "last_push": "2026-01-20",
+   "files": {
+    "README.md": "# TideTalk",
+    "train.py": "#",
+    "features.py": "#"
+   }
+  }
+ }
+}

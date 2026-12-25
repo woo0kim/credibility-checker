@@ -1,0 +1,27 @@
+# MossNet: Bryophyte Recognition From Phone Photos
+
+Fictional Authors. This paper was written for testing.
+
+## Abstract
+
+MossNet recognizes 40 moss species from phone photos with an accuracy of 88.4%.
+
+## 1 Introduction
+
+This problem comes up in practice and earlier systems handle it only partly. We describe a small model and test it on public data.
+
+## 2 Method
+
+The model is a ResNet-18 with 18 layers. We train with the AdamW optimizer, a learning rate of 0.001, a batch size of 128 and 60 epochs, with cosine decay and weight decay 0.01. We use the official training, validation and test split. Hyperparameters were chosen by grid search on the validation split. Inputs are normalized to zero mean and unit variance. Training ran on one NVIDIA A100 with PyTorch 2.3.
+
+## 3 Results
+
+We report the mean and standard deviation over 3 seeds on the public MossPhotos dataset. MossNet reaches 88.4 ± 0.3 accuracy, compared with 86.1 ± 0.4 for a MobileNet baseline. A smaller ablation model without pretraining reaches 79.0 ± 0.6.
+
+## 4 Conclusion
+
+Phone photos are enough to tell common mosses apart.
+
+## Availability
+
+Our code is available at https://github.com/fenwick-lab/mossnet.

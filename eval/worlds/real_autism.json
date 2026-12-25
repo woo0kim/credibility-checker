@@ -1,54 +1,66 @@
 {
-  "_note": "Snapshot of live responses taken 2026-11-20, so this case replays offline.",
-  "links": {
-    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3951904": {
-      "status": 200
-    },
-    "https://www.mdpi.com/1424-8220/23/11/4993": {
-      "status": 200
-    },
-    "https://api.semanticscholar.org/CorpusID:": {
-      "status": 404
-    },
-    "https://www.frontiersin.org/articles/10.3389/fnagi": {
-      "status": 404
-    },
-    "https://www.sciencedirect.com/science/article/pii/S0165027019303632": {
-      "status": 403
-    },
-    "https://doi.org/10.1038/mp.2013.78": {
-      "status": 200
-    },
-    "https://www.frontiersin.org/articles/10.3389": {
-      "status": 404
-    },
-    "http://preprocessed-connectomes-project.org/abide": {
-      "status": 200
-    },
-    "https://www.sciencedirect.com/science/article/pii/S1053811913009117": {
-      "status": 403
-    },
-    "https://www.sciencedirect.com/science/article/pii/S0010945214002640": {
-      "status": 403
-    }
+ "_note": "Snapshot of live responses taken 2026-11-20, so this case replays offline. The lookup by arXiv id was added on 2026-12-25 from a live response.",
+ "links": {
+  "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3951904": {
+   "status": 200
   },
-  "repos": {},
-  "records": [
-    {
-      "title": "RETRACTED: Identification of critical brain regions for autism diagnosis from fMRI data using explainable AI: an observational analysis of the ABIDE dataset",
-      "year": 2025,
-      "venue": "EClinicalMedicine",
-      "venue_type": "journal",
-      "type": "article",
-      "is_retracted": true,
-      "cited_by": 27,
-      "doi": "https://doi.org/10.1016/j.eclinm.2025.103452"
-    }
-  ],
-  "papers": {
-    "2409.15374": "../papers/real/2409.15374.pdf"
+  "https://www.mdpi.com/1424-8220/23/11/4993": {
+   "status": 200
   },
-  "titles": {
-    "2409.15374": "Explainable AI for Autism Diagnosis: Identifying Critical Brain Regions Using fMRI Data"
+  "https://api.semanticscholar.org/CorpusID:": {
+   "status": 404
+  },
+  "https://www.frontiersin.org/articles/10.3389/fnagi": {
+   "status": 404
+  },
+  "https://www.sciencedirect.com/science/article/pii/S0165027019303632": {
+   "status": 403
+  },
+  "https://doi.org/10.1038/mp.2013.78": {
+   "status": 200
+  },
+  "https://www.frontiersin.org/articles/10.3389": {
+   "status": 404
+  },
+  "http://preprocessed-connectomes-project.org/abide": {
+   "status": 200
+  },
+  "https://www.sciencedirect.com/science/article/pii/S1053811913009117": {
+   "status": 403
+  },
+  "https://www.sciencedirect.com/science/article/pii/S0010945214002640": {
+   "status": 403
   }
+ },
+ "repos": {},
+ "records": [
+  {
+   "title": "RETRACTED: Identification of critical brain regions for autism diagnosis from fMRI data using explainable AI: an observational analysis of the ABIDE dataset",
+   "year": 2025,
+   "venue": "EClinicalMedicine",
+   "venue_type": "journal",
+   "type": "article",
+   "is_retracted": true,
+   "cited_by": 27,
+   "doi": "https://doi.org/10.1016/j.eclinm.2025.103452"
+  }
+ ],
+ "papers": {
+  "2409.15374": "../papers/real/2409.15374.pdf"
+ },
+ "titles": {
+  "2409.15374": "Explainable AI for Autism Diagnosis: Identifying Critical Brain Regions Using fMRI Data"
+ },
+ "records_by_arxiv_id": {
+  "2409.15374": {
+   "title": "RETRACTED: Identification of critical brain regions for autism diagnosis from fMRI data using explainable AI: an observational analysis of the ABIDE dataset",
+   "year": 2025,
+   "venue": "EClinicalMedicine",
+   "venue_type": "journal",
+   "type": "article",
+   "is_retracted": true,
+   "cited_by": 27,
+   "doi": "https://doi.org/10.1016/j.eclinm.2025.103452"
+  }
+ }
 }

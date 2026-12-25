@@ -139,6 +139,8 @@ class WorldOutside:
     def lookup_paper(self, query: str) -> dict:
         if fault := self._fault("lookup_paper"):
             return {**fault, "query": query}
+        if query in self.world.get("records_by_arxiv_id", {}):
+            return {"ok": True, "query": query, "matches": [self.world["records_by_arxiv_id"][query]]}
         words = set(re.findall(r"[a-z0-9]+", query.lower()))
         matches = []
         for record in self.world.get("records", []):

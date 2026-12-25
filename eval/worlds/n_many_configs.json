@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "title": "MossNet: Bryophyte Recognition From Phone Photos",
+   "year": 2026,
+   "venue": "Workshop on Applied Learning",
+   "type": "article",
+   "is_retracted": false,
+   "cited_by": 1,
+   "doi": "10.5555/n_many_configs"
+  }
+ ],
+ "repos": {
+  "https://github.com/fenwick-lab/mossnet": {
+   "exists": true,
+   "last_push": "2026-03-02",
+   "files": {
+    "README.md": "# MossNet\nconfigs/ has one file per experiment.",
+    "train.py": "#",
+    "model.py": "#",
+    "configs/ablation_small.yaml": "learning_rate: 0.01\nbatch_size: 32\nepochs: 20\n",
+    "configs/main.yaml": "learning_rate: 0.001\nbatch_size: 128\nepochs: 60\n"
+   }
+  }
+ }
+}
