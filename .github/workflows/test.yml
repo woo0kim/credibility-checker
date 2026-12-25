@@ -1,0 +1,29 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t site .
+      - run: docker run -d --name site -e OFFLINE_DEMO=1 -p 8000:8000 site
+      - run: curl -sS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/healthz
+      - name: Read a real PDF inside the container
+        run: |
+          curl -sS -o /dev/null -w '%{redirect_url}' -F file=@eval/papers/fixtures/terrasent.pdf http://localhost:8000/upload > where
+          id=$(basename "$(cat where)")
+          for _ in $(seq 30); do curl -sS http://localhost:8000/api/r/$id | tee last | grep -q '"done"' && exit 0; sleep 2; done
+          cat last; docker logs site; exit 1
+      - run: docker run --rm -e DOMAIN=example.org -v "$PWD:/w" -w /w docker:cli sh -c "touch .env && docker compose config -q"

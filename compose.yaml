@@ -1,0 +1,20 @@
+# The site with automatic HTTPS. On a server: DOMAIN=example.org docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "1"
+      SITE_URL: https://${DOMAIN:?set DOMAIN to the site's domain}
+    volumes: ["data:/data"]
+    mem_limit: 1500m
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:8000
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+volumes:
+  data:
+  caddy:
